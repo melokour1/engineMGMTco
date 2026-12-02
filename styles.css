@@ -169,6 +169,10 @@ p { margin: 0 0 1em; }
 .form-message { margin-top: 12px; font-size: 14px; min-height: 20px; }
 .form-message.error { color: var(--danger); }
 .form-message.success { color: var(--success); }
+.form-consent { margin-top: 14px; font-size: 12px; line-height: 1.5; color: var(--ink-60); text-align: center; }
+.form-consent a { text-decoration: underline; }
+div.team-card { cursor: default; }
+div.team-card:hover { transform: none; }
 .honeypot { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
 
 /* Pills */

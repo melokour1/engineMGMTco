@@ -143,7 +143,7 @@ All italic serif text uses the `.serif-accent` class. This is the design signatu
 → Hard refresh (Cmd+Shift+R), or check the latest deployment in Vercel.
 
 **Custom domain won't verify**
-→ DNS propagation takes time. Run `dig enginemanagement.co` — should show the 4 GitHub IPs. If not, DNS records are wrong.
+→ DNS propagation takes time. Run `dig enginemanagement.co`. It should show Vercel's IP (76.76.21.21 or the one Vercel lists under Settings → Domains). If not, the DNS records are wrong.
 
 ---
 
