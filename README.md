@@ -67,7 +67,7 @@ These are explicitly marked as placeholders in the site and need real content be
 - [ ] **Both video placeholders** (homepage + strategy page) → embed actual video players once recorded
 - [ ] **Team photos** — both team cards say "Photo coming soon"
 - [ ] **Smail's LinkedIn URL** in `index.html` — currently points to `#`
-- [ ] **Calendly embed** on `strategy.html` — swap the placeholder for the real embed code
+- [x] **Booking link** on `strategy.html` — links to the Cal.com 30-minute Strategy Call page
 - [ ] **Before/After map** — currently uses sample data, replace with real MGE California scan when ready
 - [ ] **Terms of Service** — current content is a placeholder, needs attorney review
 
