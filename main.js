@@ -38,7 +38,7 @@ async function submitHomepageForm(e) {
 
   const payload = {
     form_type: 'homepage',
-    name: form.name.value.trim() || 'Subscriber',
+    name: form.name.value.trim() || 'there',
     email: form.email.value.trim(),
     website: form.website.value,
     ...getUTMs()
