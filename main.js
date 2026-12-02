@@ -4,6 +4,14 @@
 
 const WEBHOOK_URL = 'https://mohammedelokour.app.n8n.cloud/webhook/emc-form-submission';
 
+// Forms use `novalidate` so we control the flow; this runs the browser's own
+// required/email checks and shows its messages before anything is sent.
+function formIsValid(form) {
+  if (form.checkValidity()) return true;
+  form.reportValidity();
+  return false;
+}
+
 function getUTMs() {
   const params = new URLSearchParams(window.location.search);
   return {
@@ -18,6 +26,7 @@ function getUTMs() {
 async function submitHomepageForm(e) {
   e.preventDefault();
   const form = e.target;
+  if (!formIsValid(form)) return;
   const msgEl = form.querySelector('.form-message');
   const btn = form.querySelector('button[type="submit"]');
   const origBtnText = btn.textContent;
@@ -29,7 +38,7 @@ async function submitHomepageForm(e) {
 
   const payload = {
     form_type: 'homepage',
-    name: form.name.value.trim() || 'Subscriber',
+    name: form.name.value.trim() || 'there',
     email: form.email.value.trim(),
     website: form.website.value,
     ...getUTMs()
@@ -45,7 +54,7 @@ async function submitHomepageForm(e) {
 
     if (data.success) {
       msgEl.className = 'form-message success';
-      msgEl.textContent = '✓ Check your email — your video link is on the way.';
+      msgEl.textContent = '✓ Check your email. Your 3 tips are on the way.';
       form.reset();
     } else {
       msgEl.className = 'form-message error';
@@ -64,6 +73,7 @@ async function submitHomepageForm(e) {
 async function submitIntakeForm(e) {
   e.preventDefault();
   const form = e.target;
+  if (!formIsValid(form)) return;
   const msgEl = form.querySelector('.form-message');
   const btn = form.querySelector('button[type="submit"]');
   const origBtnText = btn.textContent;
@@ -81,7 +91,7 @@ async function submitIntakeForm(e) {
     phone: form.phone.value.trim(),
     industry: form.industry.value.trim(),
     current_marketing_spend: form.current_marketing_spend.value.trim() || 'not_provided',
-    message: form.message.value.trim() || 'Requested free video via watch page intake',
+    message: form.message.value.trim() || 'Requested the 3 free tips via watch page intake',
     website: form.website.value,
     ...getUTMs()
   };
@@ -119,6 +129,7 @@ async function submitIntakeForm(e) {
 async function submitStrategyForm(e) {
   e.preventDefault();
   const form = e.target;
+  if (!formIsValid(form)) return;
   const msgEl = form.querySelector('.form-message');
   const btn = form.querySelector('button[type="submit"]');
   const origBtnText = btn.textContent;
@@ -170,6 +181,7 @@ async function submitStrategyForm(e) {
 async function submitFreeAnalysisForm(e) {
   e.preventDefault();
   const form = e.target;
+  if (!formIsValid(form)) return;
   const msgEl = form.querySelector('.form-message');
   const btn = form.querySelector('button[type="submit"]');
   const origBtnHTML = btn.innerHTML;
@@ -190,6 +202,7 @@ async function submitFreeAnalysisForm(e) {
     company_name: form.company_name.value.trim(),
     google_maps_url: form.google_maps_url.value.trim() || 'not_provided',
     timeline: timeline ? timeline.value : 'not_provided',
+    website: form.website ? form.website.value : '',
     ...getUTMs()
   };
 
@@ -203,7 +216,7 @@ async function submitFreeAnalysisForm(e) {
 
     if (data.success) {
       msgEl.className = 'form-message success';
-      msgEl.textContent = '✓ Done! Check your email — your free video is on the way.';
+      msgEl.textContent = '✓ Done! Check your email. Your 3 tips are on the way.';
       form.reset();
       document.querySelectorAll('.timeline-opt').forEach((o, i) => {
         o.classList.toggle('selected', i === 0);

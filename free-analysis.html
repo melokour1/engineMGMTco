@@ -7,7 +7,7 @@
   <meta name="description" content="Get the first three things we do when we start working with a local business to get them ranking in the top 3 on Google.">
   <meta name="robots" content="noindex">
 
-  <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
 
   <style>
@@ -215,7 +215,7 @@
             </div>
 
             <div class="fa-two-col">
-              <input type="url" name="business_website" class="fa-input" placeholder="Website *" required>
+              <input type="text" name="business_website" class="fa-input" placeholder="Website *" inputmode="url" autocapitalize="off" required>
               <input type="text" name="company_name" class="fa-input" placeholder="Company Name *" required>
             </div>
 
@@ -224,7 +224,7 @@
             </div>
 
             <!-- honeypot -->
-            <input type="text" name="honeypot" class="honeypot" tabindex="-1" autocomplete="off">
+            <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off">
 
             <div style="margin-top: 24px;">
               <p class="timeline-label">By when do you want to solve this problem? *</p>
@@ -252,6 +252,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
             </button>
             <div class="form-message" style="margin-top: 14px; text-align: center;"></div>
+            <p class="form-consent">By submitting, you agree that Engine Management Co may contact you about your request by email, text and phone, including calls made with an automated or AI voice assistant, which may be recorded. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a>.</p>
 
           </form>
         </div>
@@ -335,6 +336,7 @@
         <div class="footer-col">
           <h4>Legal</h4>
           <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
         </div>
         <div class="footer-col">
           <h4>Engine Management Co</h4>

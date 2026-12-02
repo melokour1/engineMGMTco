@@ -67,7 +67,7 @@ These are explicitly marked as placeholders in the site and need real content be
 - [ ] **Both video placeholders** (homepage + strategy page) → embed actual video players once recorded
 - [ ] **Team photos** — both team cards say "Photo coming soon"
 - [ ] **Smail's LinkedIn URL** in `index.html` — currently points to `#`
-- [ ] **Calendly embed** on `strategy.html` — swap the placeholder for the real embed code
+- [x] **Booking link** on `strategy.html` — links to the Cal.com 30-minute Strategy Call page
 - [ ] **Before/After map** — currently uses sample data, replace with real MGE California scan when ready
 - [ ] **Terms of Service** — current content is a placeholder, needs attorney review
 
@@ -143,7 +143,7 @@ All italic serif text uses the `.serif-accent` class. This is the design signatu
 → Hard refresh (Cmd+Shift+R), or check the latest deployment in Vercel.
 
 **Custom domain won't verify**
-→ DNS propagation takes time. Run `dig enginemanagement.co` — should show the 4 GitHub IPs. If not, DNS records are wrong.
+→ DNS propagation takes time. Run `dig enginemanagement.co`. It should show Vercel's IP (76.76.21.21 or the one Vercel lists under Settings → Domains). If not, the DNS records are wrong.
 
 ---
 
